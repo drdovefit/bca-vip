@@ -115,6 +115,7 @@ const $=id=>document.getElementById(id);
 const KEY="bca-breathe";
 let cfg={min:5,inh:4,exh:8,music:true,voice:true};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+try{const q=new URLSearchParams(location.search);["min","inh","exh"].forEach(k=>{const v=parseInt(q.get(k),10);if(v>0&&v<=60)cfg[k]=v})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
 
 const CUES={inh:["Inhale through your nose","Ribs open to the sides","Breathe down into your pelvic floor"],
